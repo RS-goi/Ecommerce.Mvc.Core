@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Royal Shopping";
+}
+
+@model IEnumerable<EcommerceAdminDashboard.Models.Domain.Product>
+
+ <div class="product-container">
+    @foreach(var item in Model)
+    {
+        <div class="product-card">
+            <img src="@item.ImageUrl" />
+            <h3>@item.Name</h3>
+            <p> ₦@item.Price.ToString("N2")</p>
+            
+
+            <a asp>View Product</a>
+           
+
+        </div>
+    }
+   
+
+ </div>

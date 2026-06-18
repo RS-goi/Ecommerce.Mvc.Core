@@ -1,0 +1,72 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal - Sign In</title>
+    
+    <!-- Link to your own custom main stylesheet file here -->
+    <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
+
+    <!-- Pure CSS Layout to center the login container perfectly -->
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                background-color: #f4f6f9;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                margin: 0;
+                padding: 20px;
+            }
+
+            .login-card {
+                background-color: #ffffff;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                width: 100%;
+                max-width: 400px;
+                padding: 30px;
+            }
+
+            .text-center {
+                text-align: center;
+                margin-bottom: 25px;
+            }
+
+                .text-center h2 {
+                    margin: 0 0 5px 0;
+                    color: #333;
+                }
+
+                .text-center p {
+                    margin: 0;
+                    color: #777;
+                    font-size: 14px;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="text-center">
+            <h2>Admin Panel</h2>
+            <p>Please enter your credentials</p>
+        </div>
+
+        @RenderBody()
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

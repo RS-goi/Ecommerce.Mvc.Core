@@ -1,0 +1,65 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Dashboard</title>
+    <!-- Add your admin CSS links here -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="admin-container">
+       
+        <!-- 1. THE STATIC SIDEBAR (Always stays on screen) -->
+        <aside>
+            <h3>Admin Panel </h3>
+             
+         
+            <ul >
+                
+                 
+                
+
+                <li><a asp-controller="" asp-action="">Overview</a></li>
+                <li><a asp-controller="Product" asp-action="Index">Products</a></li>
+                <li><a asp-controller="Order" asp-action="Index">Orders</a></li>
+                <li><a asp-controller="Order" asp-action="Pending">Pending Orders</a></li>
+                <li><a asp-controller="Order" asp-action="Completed">Completed Orders</a></li>
+            </ul>
+        </aside>
+
+        
+        <main class="main-content">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                
+                const currentPath = window.location.pathname.toLowerCase();
+
+                // Select all anchor links in your sidebar
+                const navLinks = document.querySelectorAll("aside li a");
+
+                navLinks.forEach(link => {
+                    // Get the destination path from the href attribute
+                    const linkHref = link.getAttribute("href")?.toLowerCase();
+
+                    // Check if the current browser URL ends with or perfectly matches the link destination
+                    if (linkHref && (currentPath === linkHref || currentPath.endsWith(linkHref))) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
+

@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ecommerce-ClientSide</title>
+    <script type="importmap"></script>
+  
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/.styles.css" asp-append-version="true" />
+</head>
+<body>
+   
+    <header>
+        <b>AdminDashboard</b>
+        <nav>
+            <!-- <a asp-action="Index" asp-controller="Product" asp-area="">Admin Panel</a>-->
+            <a>Login</a>
+        </nav>
+    </header>
+    
+        <main role="main">
+            @RenderBody()
+        </main>
+    
+
+    <footer >
+     
+        <p> &copy;<spaan class="year"></spaan>. All rights reserved. powered by Mene-Goi <a asp-area="" asp-EcommerceAdminDashboard="Home" asp-action="Privacy">Privacy</a></p>
+       
+    </footer>
+    
+    
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

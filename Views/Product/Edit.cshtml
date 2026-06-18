@@ -1,0 +1,62 @@
+﻿@model EcommerceAdminDashboard.Models.ViewModel.ProductViewModel
+
+<form method="post">
+    <!-- this helps to bind the form to the model and ensures the right CategotyId that is to be edited be passed-->
+    <input type="hidden" asp-for="Id" />
+    <!-- Keep the original date safe during the edit process -->
+    <input type="hidden" asp-for="CreatedDate" />
+
+        <div class="form-group">
+
+            <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+    </div>
+
+    <div class="form-group">
+
+        <label asp-for="Description">Description</label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+
+    </div>
+
+    <div class="form-group">
+
+        <label asp-for="Price">Price</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+
+        </div>
+        @if(Model.Categories != null)
+            {
+                <label>Category</label>
+        <!-- 1. The 'asp-for' binds the selection to your property -->
+        <!-- 2. The 4th parameter in SelectList ensures the current ID is pre-selected -->
+              
+        <select asp-for="CategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "Name", Model.CategoryId))" class="form-control">
+            <option value="">--Select Category--</option>
+        </select>
+                
+            }
+
+    <div class="mb-3">
+        <label>Date Created</label>
+        <!-- We use the value attribute to force the specific format -->
+        <input asp-for="CreatedDate"
+               value="@Model.CreatedDate.ToString("dd MMM yyyy")"
+               class="form-control"
+               readonly />
+    </div>
+
+
+
+    
+    
+            <button type="submit" class="btn-success">Update Product</button>
+            <a asp-action="Index" class="btn-secondary" >Cancel</a>
+
+
+
+</form>

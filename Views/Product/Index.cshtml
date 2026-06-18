@@ -1,0 +1,105 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model IEnumerable<EcommerceAdminDashboard.Models.Domain.Product>
+
+<div class="dashboard-container">
+    
+    <!-- 💻 Main Content Space Panel Layout -->
+    <div class="product_table">
+        
+        <!-- 🛠️ Header Area: Aligns Title on left, actions on the extreme right -->
+        <!-- Change align-items from center to flex-end -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-bottom: 25px;">
+            <h2 style="margin: 0; line-height: 1;">Products</h2>
+    
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <a href="/Product/Create" style="text-decoration: none; font-weight: 600; color: #007bff;">Add New Product</a>
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+
+        </div>
+           
+        <!-- 🔍 Isolated Product Search Form Area Row -->
+        <div class="search-area" style="margin-bottom: 25px;">
+            <form action="/Product/Index" method="get" class="search_bar">
+                <input type="text" name="searchString" placeholder="Search Product name or category..." value="@ViewData["CurrentFilter"]" />
+                <button type="submit">Search</button>
+                <a asp-controller="Product" asp-action="Index" class="btn-clear">Clear</a>
+            </form>
+        </div>
+
+        <div class="workspace-body">
+            @if (Model == null || !Model.Any())
+            {
+                <p class="empty-message">ooops! there is no products found on db.</p>
+                <div class="action-row">
+                    <a href="/Product/Create" class="btn-create">Add Your First Product</a>
+                </div>
+            }
+            else
+            {
+                <table class="Product-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Category</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="col-thumb">
+                                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/default-product.png" : item.ImageUrl)"
+                                         alt="@item.Name"
+                                         style="width: 50px; height: 50px; object-fit: cover;" />
+                                </td>
+                                <td>@item.Name</td>
+                                <td>₦@item.Price.ToString("N2")</td>
+                                <td>@item.StockQuantity Pcs</td>
+                                <td>@item.category?.Name</td>
+                                <td>
+                                    @if (item.CreatedDate == DateTime.MinValue || item.CreatedDate.Year == 1)
+                                    {
+                                        <span>No Date Saved</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@item.CreatedDate.ToString("dd MMM yyyy")</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="/Product/Edit/@item.Id" class="btn-edit">Edit</a>
+                                    <a href="/Product/Delete/@item.Id" class="btn-delete" style="color: red; margin-left: 10px;" onclick="return confirm('Delete this product?')">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+  
+
+
+    
+
+
+
+    
+
+
+
+
+   
